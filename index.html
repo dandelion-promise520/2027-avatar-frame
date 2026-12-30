@@ -1,0 +1,3136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>2027 新年头像挂件 &amp; 高情商跨年拜年祝福生成器</title>
+<meta name="description" content="纯本地零上传！一键生成 1080×1080 高清 2027 新年头像挂件（6 款矢量精工框 + 自定义印章），以及 32 条不尬高情商跨年元旦祝福语与 1080×1440 宣纸贺卡。">
+<meta name="theme-color" content="#FAF6F0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B82924'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%23FFF5E1' stroke-width='2.5'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='serif' font-weight='700' font-size='26' fill='%23FFF5E1'%3E27%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #FAF6F0;
+    --bg-soft: #F3ECE2;
+    --surface: #FFFFFF;
+    --ink: #1C1917;
+    --ink-2: #57534E;
+    --ink-3: #8A8178;
+    --vermilion: #B82924;
+    --vermilion-deep: #8F1D19;
+    --vermilion-soft: #FBF0EE;
+    --gold: #C4923E;
+    --gold-deep: #9A6D22;
+    --gold-soft: #F8F1E1;
+    --line: #E8DFD1;
+    --line-strong: #D9CCB8;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow-sm: 0 2px 10px rgba(28, 25, 23, 0.04);
+    --shadow-md: 0 12px 32px rgba(28, 25, 23, 0.08);
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse 90% 45% at 50% -10%, rgba(184, 41, 36, 0.07), transparent 65%),
+      radial-gradient(ellipse 60% 35% at 95% 20%, rgba(196, 146, 62, 0.08), transparent 60%),
+      radial-gradient(ellipse 50% 35% at 5% 80%, rgba(196, 146, 62, 0.06), transparent 60%);
+    padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  }
+
+  .app {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 16px 0;
+  }
+
+  /* Header */
+  .hero {
+    text-align: center;
+    padding: 8px 0 18px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--vermilion-soft);
+    border: 1px solid rgba(184, 41, 36, 0.16);
+    color: var(--vermilion);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+
+  .hero-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--vermilion);
+    display: inline-block;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 5.4vw, 34px);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .hero h1 .year-num {
+    color: var(--vermilion);
+    font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-sub {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+
+  /* Top Segmented Tabs */
+  .tabs-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: inset 0 1px 2px rgba(28, 25, 23, 0.04);
+  }
+
+  .tab-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--vermilion);
+    box-shadow: 0 2px 8px rgba(28, 25, 23, 0.08);
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+    animation: fadeIn 0.22s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Layout Grid */
+  .studio-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 780px) {
+    .studio-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .preview-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 18px 18px;
+    position: sticky;
+    top: 14px;
+  }
+
+  @media (max-width: 780px) {
+    .preview-card {
+      position: static;
+    }
+  }
+
+  .preview-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .preview-label {
+    font-size: 12px;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+
+  .shape-toggle {
+    display: inline-flex;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px;
+  }
+
+  .shape-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+
+  .shape-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(28, 25, 23, 0.08);
+  }
+
+  .canvas-stage {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 1 / 1;
+    border-radius: 26px;
+    overflow: hidden;
+    background: #EFE7DC;
+    box-shadow: var(--shadow-md), 0 0 0 1px rgba(28, 25, 23, 0.06);
+    transition: border-radius 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .canvas-stage:active {
+    cursor: grabbing;
+  }
+
+  .canvas-stage.is-circle {
+    border-radius: 50%;
+  }
+
+  .canvas-stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .canvas-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--ink-3);
+    text-align: center;
+  }
+
+  .export-bar {
+    width: 100%;
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Buttons */
+  .btn {
+    appearance: none;
+    border: 0;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.12s ease, background 0.16s ease, box-shadow 0.16s ease;
+    text-decoration: none;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #C7332D 0%, #9E1F1A 100%);
+    color: #FFFDF8;
+    box-shadow: 0 6px 18px rgba(184, 41, 36, 0.26);
+    padding: 13px 18px;
+    font-size: 15px;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #D13A34 0%, #A9231E 100%);
+  }
+
+  .btn-secondary {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+
+  .btn-secondary:hover {
+    background: #EBE2D4;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #FBF4E4 0%, #F2E2BE 100%);
+    color: var(--gold-deep);
+    border: 1px solid rgba(196, 146, 62, 0.38);
+  }
+
+  .btn-gold:hover {
+    background: linear-gradient(135deg, #F6ECD4 0%, #EBD6A8 100%);
+  }
+
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .btn-sm {
+    padding: 8px 12px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+
+  /* Controls Panel */
+  .section {
+    margin-bottom: 18px;
+  }
+
+  .section:last-child {
+    margin-bottom: 0;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .section-title small {
+    font-weight: 500;
+    color: var(--ink-3);
+    font-size: 12px;
+  }
+
+  .upload-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .upload-btn {
+    flex: 1 1 160px;
+    background: var(--vermilion-soft);
+    color: var(--vermilion);
+    border: 1.5px dashed rgba(184, 41, 36, 0.35);
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+
+  .upload-btn:hover {
+    background: #F7E5E1;
+    border-color: var(--vermilion);
+  }
+
+  #fileInput {
+    display: none;
+  }
+
+  /* Slider */
+  .slider-row {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 12px;
+  }
+
+  .slider-row label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .slider-row input[type="range"] {
+    flex: 1;
+    accent-color: var(--vermilion);
+    height: 4px;
+    cursor: pointer;
+  }
+
+  .zoom-val {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--vermilion);
+    min-width: 38px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Frame Grid with live canvas thumbnails */
+  .frame-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .frame-item {
+    appearance: none;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 7px 6px 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+    font-family: inherit;
+  }
+
+  .frame-item:hover {
+    border-color: var(--line-strong);
+  }
+
+  .frame-item.active {
+    border-color: var(--vermilion);
+    background: var(--vermilion-soft);
+    box-shadow: 0 4px 12px rgba(184, 41, 36, 0.12);
+  }
+
+  .frame-thumb {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    display: block;
+    background: #EFE7DC;
+  }
+
+  .frame-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.25;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .frame-item.active .frame-name {
+    color: var(--vermilion);
+  }
+
+  /* Tag Chips + Input */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .chip {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .chip:hover {
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+
+  .chip.active {
+    background: var(--vermilion);
+    border-color: var(--vermilion);
+    color: #FFFDF8;
+  }
+
+  .tag-input-wrap {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .text-input {
+    width: 100%;
+    appearance: none;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .text-input:focus {
+    border-color: var(--vermilion);
+    box-shadow: 0 0 0 3px rgba(184, 41, 36, 0.1);
+  }
+
+  /* Tab 2: Blessing Studio */
+  .blessing-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .recip-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  @media (max-width: 520px) {
+    .recip-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+  }
+
+  .recip-btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 4px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .recip-btn.active {
+    background: var(--vermilion);
+    border-color: var(--vermilion);
+    color: #FFFDF8;
+    box-shadow: 0 3px 10px rgba(184, 41, 36, 0.2);
+  }
+
+  .tone-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .tone-pills {
+    display: inline-flex;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .tone-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .tone-btn.active {
+    background: var(--surface);
+    color: var(--vermilion);
+    box-shadow: 0 1px 6px rgba(28, 25, 23, 0.08);
+  }
+
+  .fill-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .field-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .field-wrap label {
+    font-size: 12px;
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+
+  .blessing-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .b-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .b-card.is-featured {
+    border-color: rgba(184, 41, 36, 0.28);
+    background: linear-gradient(180deg, #FFFDF9 0%, #FFFFFF 100%);
+  }
+
+  .b-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .b-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    color: var(--gold-deep);
+    border: 1px solid rgba(196, 146, 62, 0.24);
+  }
+
+  .b-pill.tone {
+    background: var(--vermilion-soft);
+    color: var(--vermilion);
+    border-color: rgba(184, 41, 36, 0.16);
+  }
+
+  .b-tag {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    margin-left: auto;
+  }
+
+  .b-text {
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: var(--ink);
+    white-space: pre-wrap;
+    margin: 0 0 14px;
+    letter-spacing: 0.01em;
+  }
+
+  .b-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  @media (max-width: 440px) {
+    .b-actions {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Tip & Cross-links Footer */
+  .support-panel {
+    margin-top: 22px;
+    background: linear-gradient(135deg, #FFFDF9 0%, #FBF3E8 100%);
+    border: 1px solid #E9DAC4;
+    border-radius: var(--radius);
+    padding: 18px;
+    text-align: center;
+  }
+
+  .support-title {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .support-desc {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+
+  .tip-cta {
+    appearance: none;
+    border: 1px solid rgba(196, 146, 62, 0.5);
+    background: linear-gradient(135deg, #FFF8EA 0%, #F6E4C1 100%);
+    color: #7D5414;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(196, 146, 62, 0.18);
+    transition: transform 0.14s ease, box-shadow 0.16s ease;
+  }
+
+  .tip-cta:active {
+    transform: scale(0.98);
+  }
+
+  .cross-links {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  @media (max-width: 640px) {
+    .cross-links {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .cross-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    transition: border-color 0.16s ease, transform 0.12s ease;
+  }
+
+  .cross-link:hover {
+    border-color: rgba(184, 41, 36, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .cross-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--vermilion-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .cross-body {
+    min-width: 0;
+    text-align: left;
+  }
+
+  .cross-body strong {
+    display: block;
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .cross-body span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+
+  .footer-note {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    background: rgba(24, 18, 16, 0.68);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+    animation: fadeIn 0.18s ease;
+  }
+
+  .modal-box {
+    width: 100%;
+    max-width: 420px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: 22px;
+    padding: 20px 18px 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    text-align: center;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--bg-soft);
+    color: var(--ink-2);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-title {
+    margin: 0 0 4px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .modal-sub {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+
+  .export-img {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    display: block;
+    margin: 0 auto 14px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(28, 25, 23, 0.14);
+    border: 1px solid var(--line);
+    user-select: auto;
+    -webkit-user-select: auto;
+    -webkit-touch-callout: default;
+  }
+
+  .export-img.card-img {
+    max-width: 270px;
+    border-radius: 10px;
+  }
+
+  .qr-img {
+    width: 240px;
+    max-width: 80%;
+    height: auto;
+    display: block;
+    margin: 0 auto 12px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    box-shadow: 0 6px 20px rgba(28, 25, 23, 0.08);
+    user-select: auto;
+    -webkit-user-select: auto;
+    -webkit-touch-callout: default;
+  }
+
+  .card-theme-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .theme-pill {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .theme-pill.active {
+    background: var(--vermilion);
+    border-color: var(--vermilion);
+    color: #FFFDF8;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(28px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(18px);
+    background: rgba(28, 25, 23, 0.92);
+    color: #FFFDF8;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 1200;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="hero">
+    <div class="hero-badge"><span class="hero-dot"></span>2027 跨年限定 · 零上传纯本地</div>
+    <h1><span class="year-num">2027</span> 新年头像挂件 &amp; 高情商拜年祝福</h1>
+    <p class="hero-sub">6 款矢量精工挂件一键出高清图 · 32 条不尬祝福语 &amp; 宣纸贺卡</p>
+  </header>
+
+  <nav class="tabs-wrap" aria-label="功能切换">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" id="tabBtnAvatar" role="tab" aria-selected="true" aria-controls="panelAvatar">🎨 2027 新年头像</button>
+      <button type="button" class="tab-btn" id="tabBtnBlessing" role="tab" aria-selected="false" aria-controls="panelBlessing">💌 高情商祝福语</button>
+    </div>
+  </nav>
+
+  <!-- TAB 1: AVATAR FRAME STUDIO -->
+  <main id="panelAvatar" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnAvatar">
+    <div class="studio-grid">
+      <!-- Preview -->
+      <section class="card preview-card">
+        <div class="preview-head">
+          <span class="preview-label">实时预览（导出恒为 1080×1080）</span>
+          <div class="shape-toggle" role="group" aria-label="预览裁剪形状">
+            <button type="button" class="shape-btn active" id="shapeCircle">圆形</button>
+            <button type="button" class="shape-btn" id="shapeSquare">方形</button>
+          </div>
+        </div>
+
+        <div class="canvas-stage is-circle" id="canvasStage">
+          <canvas id="avatarCanvas" width="1080" height="1080"></canvas>
+        </div>
+        <div class="canvas-hint" id="canvasHint">拖动画面调整位置 · 双指或滑块缩放</div>
+
+        <div class="export-bar">
+          <button type="button" class="btn btn-primary" id="btnExportAvatar">📸 一键生成 2027 高清头像（长按保存更换）</button>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnRandomFrame">🎲 换个款式试试</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnResetView">↺ 复位构图</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Controls -->
+      <section class="card">
+        <div class="section">
+          <h2 class="section-title">1. 上传头像照片 <small>纯本地读取，不上传服务器</small></h2>
+          <div class="upload-row">
+            <label class="upload-btn" for="fileInput">📷 选择我的照片 / 萌宠图</label>
+            <input type="file" id="fileInput" accept="image/*">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnUseSample" style="display:none;">用回示例图</button>
+          </div>
+          <div class="slider-row">
+            <label for="zoomRange">缩放</label>
+            <input type="range" id="zoomRange" min="1" max="2.2" step="0.01" value="1">
+            <span class="zoom-val" id="zoomVal">1.00×</span>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">2. 选择 2027 挂件风格 <small>矢量高清绘制，无糊边</small></h2>
+          <div class="frame-grid" id="frameGrid"></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">3. 自定义角标 / 印章文字 <small>1–4 字，实时联动</small></h2>
+          <div class="chips" id="tagChips"></div>
+          <div class="tag-input-wrap">
+            <input type="text" class="text-input" id="tagInput" maxlength="4" value="2027" placeholder="输入 1–4 字，如 暴富 / 上岸 / 顺遂">
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- TAB 2: BLESSING & CARD STUDIO -->
+  <section id="panelBlessing" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnBlessing">
+    <div class="card blessing-controls">
+      <div class="section" style="margin-bottom:0;">
+        <h2 class="section-title">发给谁？ <small>8 类真实场景，告别群发 AI 味</small></h2>
+        <div class="recip-grid" id="recipGrid"></div>
+      </div>
+
+      <div class="tone-row">
+        <div class="tone-pills" id="tonePills" role="group" aria-label="语气风格">
+          <button type="button" class="tone-btn active" data-tone="全部">全部语气</button>
+          <button type="button" class="tone-btn" data-tone="得体走心">得体走心</button>
+          <button type="button" class="tone-btn" data-tone="轻松俏皮">轻松俏皮</button>
+          <button type="button" class="tone-btn" data-tone="极简高级">极简高级</button>
+        </div>
+        <span style="font-size:12px;color:var(--ink-3);" id="blessingCount">共 4 条精选</span>
+      </div>
+
+      <div class="fill-inputs">
+        <div class="field-wrap">
+          <label for="inputRecipientName">对方称呼（选填）</label>
+          <input type="text" class="text-input" id="inputRecipientName" maxlength="10" placeholder="如：陈总 / 小周 / 爸妈">
+        </div>
+        <div class="field-wrap">
+          <label for="inputSenderName">我的署名（选填）</label>
+          <input type="text" class="text-input" id="inputSenderName" maxlength="10" placeholder="如：小林 / 阿杰">
+        </div>
+      </div>
+    </div>
+
+    <div class="blessing-list" id="blessingList"></div>
+  </section>
+
+  <!-- SUPPORT & VIRAL CROSS-LINKS -->
+  <section class="support-panel">
+    <p class="support-title">零广告 · 零注册 · 纯本地免费使用</p>
+    <p class="support-desc">如果新头像或祝福语刚好派上用场，祝你 2027 平安顺遂、所愿皆得</p>
+    <button type="button" class="tip-cta" id="btnOpenTip">☕ 换新头像讨好彩头 · 请作者喝杯2027热奶茶</button>
+
+    <div class="cross-links">
+      <a class="cross-link" href="https://dandelion-promise520.github.io/2027-new-year-fireworks/" target="_blank" rel="noopener">
+        <span class="cross-ico">🎆</span>
+        <span class="cross-body">
+          <strong>2027 跨年专属烟花</strong>
+          <span>定制对方名字 · 手机一键放烟花</span>
+        </span>
+      </a>
+      <a class="cross-link" href="https://dandelion-promise520.github.io/2026-annual-wrap-card/" target="_blank" rel="noopener">
+        <span class="cross-ico">🗓️</span>
+        <span class="cross-body">
+          <strong>2026 年度总结海报</strong>
+          <span>4 套杂志级关键词卡片导出</span>
+        </span>
+      </a>
+      <a class="cross-link" href="https://dandelion-promise520.github.io/" target="_blank" rel="noopener">
+        <span class="cross-ico">🧰</span>
+        <span class="cross-body">
+          <strong>跨年免费工具箱首页</strong>
+          <span>烟花 / 抽奖 / 年度海报 / Excel</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <p class="footer-note">所有头像处理与贺卡渲染均在浏览器本地完成 · 零图片上传 · 2027 元旦跨年快乐</p>
+</div>
+
+<!-- EXPORT AVATAR MODAL -->
+<div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+  <div class="modal-box">
+    <button type="button" class="modal-close" data-close="exportModal" aria-label="关闭">&times;</button>
+    <h3 class="modal-title" id="exportModalTitle">🎉 2027 高清头像已生成</h3>
+    <p class="modal-sub">1080×1080 方形原图 · 微信长按图片即可保存到相册</p>
+    <img id="exportAvatarImg" class="export-img" alt="2027 新年高清头像预览">
+    <div class="btn-row">
+      <a id="downloadAvatarLink" class="btn btn-primary btn-sm" download="2027-avatar.png">⬇ 下载高清 PNG</a>
+      <button type="button" class="btn btn-secondary btn-sm" data-close="exportModal">继续调整</button>
+    </div>
+  </div>
+</div>
+
+<!-- EXPORT BLESSING CARD MODAL -->
+<div class="modal-backdrop" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+  <div class="modal-box">
+    <button type="button" class="modal-close" data-close="cardModal" aria-label="关闭">&times;</button>
+    <h3 class="modal-title" id="cardModalTitle">🖼️ 专属 2027 祝福贺卡</h3>
+    <p class="modal-sub">1080×1440 竖版高清 · 切换纸张风格，长按图片保存发送</p>
+    <div class="card-theme-row" id="cardThemeRow">
+      <button type="button" class="theme-pill active" data-theme="vermilion">朱砂宣纸</button>
+      <button type="button" class="theme-pill" data-theme="cream">素笺墨韵</button>
+      <button type="button" class="theme-pill" data-theme="night">暮夜流金</button>
+    </div>
+    <img id="exportCardImg" class="export-img card-img" alt="2027 专属新年祝福贺卡">
+    <div class="btn-row">
+      <a id="downloadCardLink" class="btn btn-primary btn-sm" download="2027-blessing-card.png">⬇ 下载贺卡 PNG</a>
+      <button type="button" class="btn btn-gold btn-sm" id="btnCopyFromCard">📋 复制文字版</button>
+    </div>
+  </div>
+</div>
+
+<!-- TIP / WECHAT APPRECIATION MODAL -->
+<div class="modal-backdrop" id="tipModal" role="dialog" aria-modal="true" aria-labelledby="tipModalTitle">
+  <div class="modal-box">
+    <button type="button" class="modal-close" data-close="tipModal" aria-label="关闭">&times;</button>
+    <h3 class="modal-title" id="tipModalTitle">☕ 请作者喝杯 2027 热奶茶</h3>
+    <p class="modal-sub">微信内长按下方赞赏码即可识别 · 感谢你的喜欢</p>
+    <img src="./reward-qr.jpg" class="qr-img" alt="微信赞赏码" id="rewardQrImg">
+    <p style="font-size:12.5px;color:var(--ink-2);margin:0 0 14px;line-height:1.6;">
+      随心心意，不赞赏也完全免费。<br>祝你 2027 平安顺遂、钱包鼓鼓、所念皆星河。
+    </p>
+    <button type="button" class="btn btn-secondary btn-sm" style="width:100%;" data-close="tipModal">收好祝福，回去继续玩</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------- Constants & State ---------------- */
+  const SIZE = 1080;
+  const CARD_W = 1080;
+  const CARD_H = 1440;
+
+  const FRAMES = [
+    { id: 'gold', name: '流金岁月 · 2027' },
+    { id: 'seal', name: '朱砂印章 · 暴富' },
+    { id: 'firework', name: '跨年烟花 · 霓虹' },
+    { id: 'koi', name: '上岸锦鲤 · 鸿运' },
+    { id: 'minimal', name: '极简角标 · 2027' },
+    { id: 'halo', name: '渐变光环 · 启程' }
+  ];
+
+  const TAG_PRESETS = ['2027', '暴富', '平安', '上岸', '顺遂', '发财', '自由'];
+
+  const RECIPIENTS = [
+    '领导/老板',
+    '重要客户',
+    '导师/前辈',
+    '对象/另一半',
+    '暗恋/暧昧',
+    '闺蜜/死党',
+    '父母/长辈',
+    '同事/工作群'
+  ];
+
+  // 32 curated human-sounding, zero-cliché 2027 New Year blessings (4 per recipient, zero zodiac references)
+  const BLESSINGS = [
+    // 领导/老板
+    { r: '领导/老板', tone: '得体走心', tag: '稳重不拍马', body: '这一年跟着您做事学到很多，好几个关键节点多亏您帮忙把关。2027 新年快乐，祝您新一年事业再上台阶，平时也记得多注意休息。' },
+    { r: '领导/老板', tone: '轻松俏皮', tag: '拉近距离', body: '2026 的任务顺利收官，感谢您一路给方向、兜着底。新的一年祝您项目个个顺利，会议少一点、开心多一点，2027 新年快乐！' },
+    { r: '领导/老板', tone: '极简高级', tag: '干练克制', body: '承蒙今年关照与指引，受益良多。祝您 2027 万事顺意、平安喜乐，新年快乐。' },
+    { r: '领导/老板', tone: '得体走心', tag: '团队担当', body: '过去一年在团队里干得很踏实，感谢您的信任与支持。2027 我会继续把事做好，祝您元旦快乐，阖家安康、事业顺遂。' },
+
+    // 重要客户
+    { r: '重要客户', tone: '得体走心', tag: '真诚感恩', body: '特别感谢您 2026 年的信任与配合，每次沟通都让我们收获很多。2027 新年快乐，祝您和团队业务长虹、事事顺心，有需要随时找我。' },
+    { r: '重要客户', tone: '轻松俏皮', tag: '熟客友好', body: '今年合作超愉快，简直是神仙甲方！2027 祝您预算充足、需求顺畅、业绩翻番，元旦快乐～' },
+    { r: '重要客户', tone: '极简高级', tag: '商务质感', body: '感恩相伴，合作愉快。祝您 2027 事业顺遂、诸事圆满，元旦快乐。' },
+    { r: '重要客户', tone: '得体走心', tag: '长期伙伴', body: '新的一年又开始了，很高兴能继续和您并肩推进项目。祝您 2027 生意兴隆、平安健康，期待我们今年有更多好成果。' },
+
+    // 导师/前辈
+    { r: '导师/前辈', tone: '得体走心', tag: '念旧敬重', body: '这一年遇到迷茫时，总会想起您之前给我的建议，真的少走了不少弯路。2027 元旦快乐，祝您身体硬朗、心情常好，一切顺意。' },
+    { r: '导师/前辈', tone: '轻松俏皮', tag: '温暖亲切', body: '您的一句点拨胜过我自己琢磨半个月。新的一年祝您天天开心、烦恼退散，等有空我请您喝茶，2027 新年快乐！' },
+    { r: '导师/前辈', tone: '极简高级', tag: '沉静体面', body: '感念一直以来的悉心提点。祝您 2027 平安顺遂、松弛自在，元旦快乐。' },
+    { r: '导师/前辈', tone: '得体走心', tag: '报个平安', body: '好久没给您发消息，趁跨年问候一声。我今年进展挺稳的，谢谢您一直以来的鼓励。2027 祝您健康舒心，事事如意。' },
+
+    // 对象/另一半
+    { r: '对象/另一半', tone: '得体走心', tag: '细水长流', body: '2026 最省心的事，就是很多普通的日子因为有你变得很好熬。2027 不求多轰轰烈烈，只想继续和你一起吃饭、散步、把日子过热乎。新年快乐呀。' },
+    { r: '对象/另一半', tone: '轻松俏皮', tag: '甜而不腻', body: '跨年通知：2027 年的你已被我续费成功，不可退换。新的一年继续互相包涵、一起暴富、一起去吃没吃过的馆子，新年快乐！' },
+    { r: '对象/另一半', tone: '极简高级', tag: '偏爱浪漫', body: '2026 谢谢你偏爱我。2027 还是你，新年快乐。' },
+    { r: '对象/另一半', tone: '得体走心', tag: '踏实约定', body: '这一年咱们有过小拌嘴，但更多是彼此惦记和撑腰。新的一年希望你少一点焦虑，睡好觉、好好吃饭，我在你身边。2027 元旦快乐。' },
+
+    // 暗恋/暧昧
+    { r: '暗恋/暧昧', tone: '得体走心', tag: '分寸感满分', body: '趁着跨年光明正大发一条消息：今年能认识你真的很开心。2027 祝你每天都顺心、少加班、多碰见好运，新年快乐。' },
+    { r: '暗恋/暧昧', tone: '轻松俏皮', tag: '自然破冰', body: '赶在 2027 第一波热闹里来打卡啦。新年快乐！顺便许个小愿：今年能和你约上那顿一直没吃的饭。' },
+    { r: '暗恋/暧昧', tone: '极简高级', tag: '留白心动', body: '新年快乐。2027 希望我们还能经常聊聊天。' },
+    { r: '暗恋/暧昧', tone: '轻松俏皮', tag: '不油不尬', body: '别人跨年都许大愿，我就挺实在的——祝你 2027 开心、有钱、睡得香，最好再多理我一点点。' },
+
+    // 闺蜜/死党
+    { r: '闺蜜/死党', tone: '得体走心', tag: '铁打交情', body: '又陪彼此扛过一年啦，好多情绪不用解释你就懂，真的很省心。2027 祝我们都有钱、有健康、有说走就走的底气，新年快乐！' },
+    { r: '闺蜜/死党', tone: '轻松俏皮', tag: '嘴硬心软', body: '2027 新年指标下发：少内耗、多搞钱、别熬夜、少遇奇葩。祝你暴富且不发胖，开心且不掉发，发财了记得带我！' },
+    { r: '闺蜜/死党', tone: '极简高级', tag: '酷飒默契', body: '2026 过关，2027 接着闯。平安、自由、搞到钱，新年快乐。' },
+    { r: '闺蜜/死党', tone: '轻松俏皮', tag: '约饭神器', body: '新年第一天就不说虚的了：今年你必须过得比去年爽十倍。啥时候有空，出来碰个杯？' },
+
+    // 父母/长辈
+    { r: '父母/长辈', tone: '得体走心', tag: '报喜安心', body: '这一年辛苦你们啦，我这边一切都挺好的，你们别总操心。2027 元旦快乐，祝你们身体健康、吃嘛嘛香，平时该买什么买什么，别太省着。' },
+    { r: '父母/长辈', tone: '轻松俏皮', tag: '嘴甜哄人', body: '2027 新年快乐！新的一年对您们只有三个小要求：睡够觉、少操心、开心最重要，剩下的烦心事交给时间和我！' },
+    { r: '父母/长辈', tone: '极简高级', tag: '暖心直白', body: '2027 元旦快乐，祝您平安健康、顺心如意，天天好心情。' },
+    { r: '父母/长辈', tone: '得体走心', tag: '惦念陪伴', body: '天冷记得加衣服，有空多去晒晒太阳、找老朋友聊聊天。谢谢你们一直兜住我的底气，2027 祝全家平平安安、团团圆圆。' },
+
+    // 同事/工作群
+    { r: '同事/工作群', tone: '得体走心', tag: '群发体面', body: '感谢大家 2026 年的并肩配合，很多活儿能顺利落地全靠大伙儿互相补位。2027 元旦快乐，祝大家假期吃好睡好，新一年工作顺、钱包鼓！' },
+    { r: '同事/工作群', tone: '轻松俏皮', tag: '打工人嘴替', body: '2027 祝各位：需求一次过、改稿不超三、邮件全抄对、奖金厚到笑、准点能下班！元旦快乐，放假先彻底躺两天！' },
+    { r: '同事/工作群', tone: '极简高级', tag: '清爽利落', body: '2026 辛苦各位，合作愉快。祝大家 2027 平安顺遂、诸事顺利，元旦快乐。' },
+    { r: '同事/工作群', tone: '轻松俏皮', tag: '咖啡搭子', body: '新的一年继续当彼此的摸鱼搭子和靠谱后盾，祝大家 2027 少加班多加薪，元旦快乐！' }
+  ];
+
+  const state = {
+    frame: 'gold',
+    tag: '2027',
+    circlePreview: true,
+    zoom: 1,
+    panX: 0,
+    panY: 0,
+    usingSample: true,
+    userImg: null,
+    sampleCanvas: null,
+    // Tab 2
+    recipient: '领导/老板',
+    tone: '全部',
+    recipientName: '',
+    senderName: '',
+    cardTheme: 'vermilion',
+    activeBlessingText: '',
+    activeBlessingRecip: '',
+    activeBlessingTone: ''
+  };
+
+  /* ---------------- DOM References ---------------- */
+  const avatarCanvas = document.getElementById('avatarCanvas');
+  const ctx = avatarCanvas.getContext('2d');
+  const canvasStage = document.getElementById('canvasStage');
+  const zoomRange = document.getElementById('zoomRange');
+  const zoomVal = document.getElementById('zoomVal');
+  const frameGrid = document.getElementById('frameGrid');
+  const tagChips = document.getElementById('tagChips');
+  const tagInput = document.getElementById('tagInput');
+  const fileInput = document.getElementById('fileInput');
+  const btnUseSample = document.getElementById('btnUseSample');
+  const toastEl = document.getElementById('toast');
+
+  const thumbCanvases = {};
+
+  /* ---------------- Toast Helper ---------------- */
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  /* ---------------- Math & Drawing Helpers ---------------- */
+  function roundRectPath(c, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + rr, y);
+    c.arcTo(x + w, y, x + w, y + h, rr);
+    c.arcTo(x + w, y + h, x, y + h, rr);
+    c.arcTo(x, y + h, x, y, rr);
+    c.arcTo(x, y, x + w, y, rr);
+    c.closePath();
+  }
+
+  function drawFourPointStar(c, cx, cy, rOuter, rInner, rot) {
+    c.save();
+    c.translate(cx, cy);
+    if (rot) c.rotate(rot);
+    c.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const r = i % 2 === 0 ? rOuter : rInner;
+      const a = (i * Math.PI) / 4;
+      const x = Math.cos(a) * r;
+      const y = Math.sin(a) * r;
+      if (i === 0) c.moveTo(x, y);
+      else c.lineTo(x, y);
+    }
+    c.closePath();
+    c.fill();
+    c.restore();
+  }
+
+  function drawArcText(c, text, cx, cy, radius, centerAngle, charSpacing, clockwise) {
+    const chars = Array.from(text);
+    const total = (chars.length - 1) * charSpacing;
+    c.save();
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    for (let i = 0; i < chars.length; i++) {
+      const offset = -total / 2 + i * charSpacing;
+      const angle = clockwise ? centerAngle + offset : centerAngle - offset;
+      c.save();
+      c.translate(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
+      c.rotate(clockwise ? angle + Math.PI / 2 : angle - Math.PI / 2);
+      c.fillText(chars[i], 0, 0);
+      c.restore();
+    }
+    c.restore();
+  }
+
+  function getSafeTag() {
+    const t = (state.tag || '').trim();
+    return t ? Array.from(t).slice(0, 4).join('') : '2027';
+  }
+
+  function isNumericTag(tag) {
+    return /^[0-9A-Za-z]+$/.test(tag);
+  }
+
+  /* ---------------- Built-in Illustrated Sample Avatar ---------------- */
+  // A warm, charming, designer-grade editorial illustration:
+  // Smiling cream-and-ginger Shiba Inu wearing a knitted vermilion scarf under glowing golden lantern bokeh
+  function buildSampleAvatar() {
+    const off = document.createElement('canvas');
+    off.width = SIZE;
+    off.height = SIZE;
+    const g = off.getContext('2d');
+
+    // 1. Cozy festive dusk-to-lantern-amber sky gradient
+    const bg = g.createLinearGradient(0, 0, 0, SIZE);
+    bg.addColorStop(0, '#2B2338');
+    bg.addColorStop(0.45, '#593446');
+    bg.addColorStop(0.78, '#9A5448');
+    bg.addColorStop(1, '#CE8963');
+    g.fillStyle = bg;
+    g.fillRect(0, 0, SIZE, SIZE);
+
+    // 2. Soft golden bokeh lights & distant lanterns
+    const bokeh = [
+      [180, 210, 120, 'rgba(255, 224, 150, 0.22)'],
+      [880, 230, 145, 'rgba(255, 198, 130, 0.20)'],
+      [340, 130, 75, 'rgba(255, 235, 190, 0.16)'],
+      [740, 160, 88, 'rgba(255, 210, 160, 0.15)'],
+      [140, 560, 95, 'rgba(255, 180, 125, 0.16)'],
+      [940, 580, 110, 'rgba(255, 200, 140, 0.17)'],
+      [540, 460, 360, 'rgba(255, 224, 178, 0.16)']
+    ];
+    for (const [x, y, r, color] of bokeh) {
+      const rg = g.createRadialGradient(x, y, r * 0.08, x, y, r);
+      rg.addColorStop(0, color);
+      rg.addColorStop(1, 'rgba(255, 224, 178, 0)');
+      g.fillStyle = rg;
+      g.beginPath();
+      g.arc(x, y, r, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    // Gentle snow specks
+    const flakes = [
+      [140, 310, 7, 0.7], [260, 180, 5, 0.55], [410, 120, 6, 0.5], [640, 115, 5, 0.55],
+      [790, 210, 7, 0.65], [910, 370, 5, 0.55], [160, 440, 5, 0.48], [860, 470, 6, 0.5],
+      [300, 360, 4, 0.45], [750, 360, 4, 0.45], [500, 175, 4, 0.5], [610, 240, 4, 0.4]
+    ];
+    for (const [x, y, r, a] of flakes) {
+      g.fillStyle = `rgba(255, 248, 232, ${a})`;
+      g.beginPath();
+      g.arc(x, y, r, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    // Tiny hanging glowing red lantern on upper left (subtle background prop)
+    g.save();
+    g.translate(225, 165);
+    g.strokeStyle = 'rgba(248, 213, 146, 0.55)';
+    g.lineWidth = 4;
+    g.beginPath();
+    g.moveTo(0, -170);
+    g.lineTo(0, -34);
+    g.stroke();
+    const lg = g.createRadialGradient(0, 0, 10, 0, 0, 95);
+    lg.addColorStop(0, 'rgba(255, 198, 122, 0.55)');
+    lg.addColorStop(1, 'rgba(255, 120, 80, 0)');
+    g.fillStyle = lg;
+    g.beginPath();
+    g.arc(0, 0, 95, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = '#C9382E';
+    g.beginPath();
+    g.ellipse(0, 0, 38, 30, 0, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = '#E6B65C';
+    roundRectPath(g, -16, -34, 32, 8, 3);
+    g.fill();
+    roundRectPath(g, -15, 26, 30, 7, 3);
+    g.fill();
+    g.strokeStyle = '#E6B65C';
+    g.lineWidth = 4;
+    g.beginPath();
+    g.moveTo(0, 33);
+    g.lineTo(0, 56);
+    g.stroke();
+    g.restore();
+
+    // Subtle warm paper sparkles
+    g.fillStyle = 'rgba(255, 232, 178, 0.85)';
+    drawFourPointStar(g, 825, 275, 18, 5, 0);
+    drawFourPointStar(g, 775, 195, 10, 3, 0.25);
+    drawFourPointStar(g, 335, 250, 12, 3.5, -0.15);
+
+    // 3. Cute smiling Shiba Inu body & head
+    g.save();
+    g.translate(540, 575);
+
+    // Soft shoulder shadow
+    g.fillStyle = '#C77A3E';
+    g.beginPath();
+    g.ellipse(0, 315, 255, 230, 0, Math.PI, 0, false);
+    g.lineTo(255, 510);
+    g.lineTo(-255, 510);
+    g.closePath();
+    g.fill();
+
+    // Cream chest fur
+    const chestGrad = g.createLinearGradient(0, 145, 0, 460);
+    chestGrad.addColorStop(0, '#FFF6E8');
+    chestGrad.addColorStop(1, '#F1DFC6');
+    g.fillStyle = chestGrad;
+    g.beginPath();
+    g.ellipse(0, 290, 165, 200, 0, 0, Math.PI * 2);
+    g.fill();
+
+    // Left Ear
+    g.save();
+    g.translate(-170, -195);
+    g.rotate(-0.34);
+    g.fillStyle = '#D68642';
+    g.beginPath();
+    g.moveTo(-88, 95);
+    g.quadraticCurveTo(-55, -110, 0, -125);
+    g.quadraticCurveTo(60, -108, 86, 95);
+    g.closePath();
+    g.fill();
+    g.fillStyle = '#F7DFCC';
+    g.beginPath();
+    g.moveTo(-48, 72);
+    g.quadraticCurveTo(-28, -58, 0, -72);
+    g.quadraticCurveTo(32, -56, 52, 72);
+    g.closePath();
+    g.fill();
+    g.restore();
+
+    // Right Ear
+    g.save();
+    g.translate(170, -195);
+    g.rotate(0.34);
+    g.fillStyle = '#D68642';
+    g.beginPath();
+    g.moveTo(-86, 95);
+    g.quadraticCurveTo(-60, -108, 0, -125);
+    g.quadraticCurveTo(55, -110, 88, 95);
+    g.closePath();
+    g.fill();
+    g.fillStyle = '#F7DFCC';
+    g.beginPath();
+    g.moveTo(-52, 72);
+    g.quadraticCurveTo(-32, -56, 0, -72);
+    g.quadraticCurveTo(28, -58, 48, 72);
+    g.closePath();
+    g.fill();
+    g.restore();
+
+    // Head base (fluffy rounded Shiba cheeks)
+    const headGrad = g.createRadialGradient(-30, -110, 40, 0, -30, 310);
+    headGrad.addColorStop(0, '#E9A45F');
+    headGrad.addColorStop(0.7, '#D6833E');
+    headGrad.addColorStop(1, '#BE6C2E');
+    g.fillStyle = headGrad;
+    g.beginPath();
+    g.moveTo(0, -250);
+    g.bezierCurveTo(175, -250, 265, -120, 262, -10);
+    g.bezierCurveTo(260, 115, 165, 195, 0, 195);
+    g.bezierCurveTo(-165, 195, -260, 115, -262, -10);
+    g.bezierCurveTo(-265, -120, -175, -250, 0, -250);
+    g.closePath();
+    g.fill();
+
+    // Iconic Shiba cream face mask
+    const maskGrad = g.createRadialGradient(0, 40, 20, 0, 65, 225);
+    maskGrad.addColorStop(0, '#FFFBF4');
+    maskGrad.addColorStop(0.78, '#FAF0E0');
+    maskGrad.addColorStop(1, '#EBD6B9');
+    g.fillStyle = maskGrad;
+    g.beginPath();
+    g.moveTo(0, -58);
+    g.bezierCurveTo(42, -58, 66, -10, 112, -10);
+    g.bezierCurveTo(185, -10, 232, 32, 222, 92);
+    g.bezierCurveTo(210, 152, 128, 196, 0, 196);
+    g.bezierCurveTo(-128, 196, -210, 152, -222, 92);
+    g.bezierCurveTo(-232, 32, -185, -10, -112, -10);
+    g.bezierCurveTo(-66, -10, -42, -58, 0, -58);
+    g.closePath();
+    g.fill();
+
+    // Cute cream eyebrows (Shiba "maro")
+    g.fillStyle = '#FCEBD4';
+    g.save();
+    g.translate(-74, -102);
+    g.rotate(-0.22);
+    g.beginPath();
+    g.ellipse(0, 0, 26, 15, 0, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+    g.save();
+    g.translate(74, -102);
+    g.rotate(0.22);
+    g.beginPath();
+    g.ellipse(0, 0, 26, 15, 0, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+
+    // Rosy cheeks
+    const cheekL = g.createRadialGradient(-122, 56, 6, -122, 56, 48);
+    cheekL.addColorStop(0, 'rgba(235, 118, 108, 0.45)');
+    cheekL.addColorStop(1, 'rgba(235, 118, 108, 0)');
+    g.fillStyle = cheekL;
+    g.beginPath();
+    g.arc(-122, 56, 48, 0, Math.PI * 2);
+    g.fill();
+
+    const cheekR = g.createRadialGradient(122, 56, 6, 122, 56, 48);
+    cheekR.addColorStop(0, 'rgba(235, 118, 108, 0.45)');
+    cheekR.addColorStop(1, 'rgba(235, 118, 108, 0)');
+    g.fillStyle = cheekR;
+    g.beginPath();
+    g.arc(122, 56, 48, 0, Math.PI * 2);
+    g.fill();
+
+    // Happy glossy eyes
+    for (const side of [-1, 1]) {
+      const ex = side * 84;
+      const ey = -18;
+      g.fillStyle = '#2B1F1B';
+      g.beginPath();
+      g.ellipse(ex, ey, 22, 24, 0, 0, Math.PI * 2);
+      g.fill();
+      // Catchlights
+      g.fillStyle = '#FFFFFF';
+      g.beginPath();
+      g.arc(ex - 7, ey - 8, 7.5, 0, Math.PI * 2);
+      g.fill();
+      g.beginPath();
+      g.arc(ex + 7, ey + 7, 3.8, 0, Math.PI * 2);
+      g.fill();
+    }
+
+    // Nose
+    g.fillStyle = '#332420';
+    g.beginPath();
+    g.moveTo(-25, 28);
+    g.quadraticCurveTo(0, 18, 25, 28);
+    g.quadraticCurveTo(22, 54, 0, 56);
+    g.quadraticCurveTo(-22, 54, -25, 28);
+    g.closePath();
+    g.fill();
+    g.fillStyle = 'rgba(255,255,255,0.35)';
+    g.beginPath();
+    g.ellipse(-8, 32, 7, 4, -0.3, 0, Math.PI * 2);
+    g.fill();
+
+    // Warm cheerful smile
+    g.strokeStyle = '#3B2822';
+    g.lineWidth = 8.5;
+    g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(0, 54);
+    g.lineTo(0, 74);
+    g.stroke();
+    g.beginPath();
+    g.moveTo(-50, 76);
+    g.quadraticCurveTo(-25, 108, 0, 74);
+    g.quadraticCurveTo(25, 108, 50, 76);
+    g.stroke();
+
+    // Tiny happy pink tongue tip
+    g.fillStyle = '#EB8782';
+    g.beginPath();
+    g.moveTo(-18, 89);
+    g.quadraticCurveTo(0, 126, 18, 89);
+    g.quadraticCurveTo(0, 96, -18, 89);
+    g.fill();
+
+    // 4. Knitted Vermilion Scarf with Gold Trim
+    // Hanging tail
+    g.save();
+    g.translate(105, 220);
+    g.rotate(0.14);
+    const tailGrad = g.createLinearGradient(-44, 0, 44, 0);
+    tailGrad.addColorStop(0, '#9E1F1A');
+    tailGrad.addColorStop(0.5, '#C8352E');
+    tailGrad.addColorStop(1, '#9E1F1A');
+    g.fillStyle = tailGrad;
+    roundRectPath(g, -42, 0, 84, 195, 24);
+    g.fill();
+    // Gold woven stripe
+    g.fillStyle = '#E8BD67';
+    g.fillRect(-42, 132, 84, 14);
+    g.fillStyle = 'rgba(255,255,255,0.22)';
+    g.fillRect(-42, 120, 84, 4);
+    // Fringe
+    g.strokeStyle = '#E8BD67';
+    g.lineWidth = 7;
+    g.lineCap = 'round';
+    for (let fx = -28; fx <= 28; fx += 14) {
+      g.beginPath();
+      g.moveTo(fx, 190);
+      g.lineTo(fx, 214);
+      g.stroke();
+    }
+    g.restore();
+
+    // Scarf main wrap
+    const scarfGrad = g.createLinearGradient(0, 140, 0, 265);
+    scarfGrad.addColorStop(0, '#D23C34');
+    scarfGrad.addColorStop(0.55, '#B62822');
+    scarfGrad.addColorStop(1, '#8F1B17');
+    g.fillStyle = scarfGrad;
+    g.beginPath();
+    g.moveTo(-215, 160);
+    g.quadraticCurveTo(0, 228, 215, 160);
+    g.bezierCurveTo(238, 195, 226, 242, 185, 255);
+    g.quadraticCurveTo(0, 310, -185, 255);
+    g.bezierCurveTo(-226, 242, -238, 195, -215, 160);
+    g.closePath();
+    g.fill();
+
+    // Subtle knit rib lines on scarf
+    g.strokeStyle = 'rgba(255, 220, 185, 0.22)';
+    g.lineWidth = 5;
+    for (let sx = -155; sx <= 155; sx += 34) {
+      g.beginPath();
+      g.moveTo(sx, 186 + (1 - Math.abs(sx) / 215) * 16);
+      g.lineTo(sx - 6, 242 + (1 - Math.abs(sx) / 215) * 18);
+      g.stroke();
+    }
+
+    // Scarf center gold clasp dot
+    g.fillStyle = '#F2CA74';
+    g.beginPath();
+    g.arc(98, 234, 16, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = '#B82924';
+    g.beginPath();
+    g.arc(98, 234, 8, 0, Math.PI * 2);
+    g.fill();
+
+    g.restore();
+
+    // Soft warm rim vignette for depth
+    const vig = g.createRadialGradient(540, 500, 280, 540, 540, 650);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, 'rgba(32,16,14,0.28)');
+    g.fillStyle = vig;
+    g.fillRect(0, 0, SIZE, SIZE);
+
+    return off;
+  }
+
+  /* ---------------- 6 High-Craft Vector Canvas Frames ---------------- */
+  function drawFrameGold(c, tag) {
+    const cx = SIZE / 2;
+    const cy = SIZE / 2;
+    const numOnly = isNumericTag(tag);
+    const ribbonText = tag === '2027' ? '2027 新年快乐' : (numOnly ? `${tag} · 新年快乐` : `2027 · ${tag}`);
+
+    // Subtle warm outer glow tint so gold pops on dark or light photos
+    const rimGrad = c.createRadialGradient(cx, cy, 430, cx, cy, 555);
+    rimGrad.addColorStop(0, 'rgba(20, 12, 8, 0)');
+    rimGrad.addColorStop(0.75, 'rgba(130, 82, 22, 0.24)');
+    rimGrad.addColorStop(1, 'rgba(84, 48, 12, 0.42)');
+    c.fillStyle = rimGrad;
+    c.fillRect(0, 0, SIZE, SIZE);
+
+    // Metallic gold ring gradient
+    const goldStroke = c.createLinearGradient(80, 60, 1000, 1020);
+    goldStroke.addColorStop(0, '#FFF1C2');
+    goldStroke.addColorStop(0.28, '#D7A548');
+    goldStroke.addColorStop(0.55, '#FBE29D');
+    goldStroke.addColorStop(0.8, '#B88228');
+    goldStroke.addColorStop(1, '#F5D689');
+
+    // Outer double ring (hugs circular avatar crop edge-to-edge cleanly)
+    c.save();
+    c.shadowColor = 'rgba(60, 34, 6, 0.35)';
+    c.shadowBlur = 18;
+    c.strokeStyle = goldStroke;
+    c.lineWidth = 32;
+    c.beginPath();
+    c.arc(cx, cy, 524, 0, Math.PI * 2);
+    c.stroke();
+    c.restore();
+
+    // Fine inner hairline circle
+    c.strokeStyle = 'rgba(255, 240, 198, 0.85)';
+    c.lineWidth = 3.5;
+    c.beginPath();
+    c.arc(cx, cy, 496, 0, Math.PI * 2);
+    c.stroke();
+
+    // Delicate sparkle stars along upper arc
+    const stars = [
+      [250, 195, 24, 6.5, 0],
+      [310, 138, 13, 3.8, 0.3],
+      [790, 152, 16, 4.5, 0.15],
+      [842, 212, 26, 7, 0],
+      [540, 92, 17, 4.6, 0]
+    ];
+    for (const [sx, sy, ro, ri, rot] of stars) {
+      c.save();
+      c.shadowColor = 'rgba(255, 224, 140, 0.85)';
+      c.shadowBlur = 14;
+      c.fillStyle = '#FFF3C9';
+      drawFourPointStar(c, sx, sy, ro, ri, rot);
+      c.restore();
+    }
+
+    // Small decorative dots flanking top star
+    c.fillStyle = '#F7DA8C';
+    c.beginPath(); c.arc(498, 97, 5, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(582, 97, 5, 0, Math.PI * 2); c.fill();
+
+    // Folded Champagne-Gold Silk Ribbon at bottom
+    const ry = 852;
+    const rw = 640;
+    const rh = 112;
+
+    // Ribbon rear folded tails
+    c.fillStyle = '#8F6018';
+    c.beginPath();
+    c.moveTo(cx - 285, ry + 18);
+    c.lineTo(cx - 392, ry + 36);
+    c.lineTo(cx - 352, ry + 84);
+    c.lineTo(cx - 390, ry + 132);
+    c.lineTo(cx - 265, ry + 114);
+    c.closePath();
+    c.fill();
+
+    c.beginPath();
+    c.moveTo(cx + 285, ry + 18);
+    c.lineTo(cx + 392, ry + 36);
+    c.lineTo(cx + 352, ry + 84);
+    c.lineTo(cx + 390, ry + 132);
+    c.lineTo(cx + 265, ry + 114);
+    c.closePath();
+    c.fill();
+
+    // Main curved silk ribbon banner
+    c.save();
+    c.shadowColor = 'rgba(54, 24, 6, 0.42)';
+    c.shadowBlur = 24;
+    c.shadowOffsetY = 8;
+
+    const ribGrad = c.createLinearGradient(cx - rw / 2, ry, cx + rw / 2, ry + rh);
+    ribGrad.addColorStop(0, '#B9832A');
+    ribGrad.addColorStop(0.24, '#F5D98E');
+    ribGrad.addColorStop(0.5, '#FFF0BF');
+    ribGrad.addColorStop(0.76, '#E8BE63');
+    ribGrad.addColorStop(1, '#A9731F');
+
+    c.fillStyle = ribGrad;
+    roundRectPath(c, cx - rw / 2, ry, rw, rh, 56);
+    c.fill();
+    c.restore();
+
+    // Crisp inner cream/gold stitch line on ribbon
+    c.strokeStyle = 'rgba(122, 74, 14, 0.42)';
+    c.lineWidth = 3;
+    roundRectPath(c, cx - rw / 2 + 11, ry + 11, rw - 22, rh - 22, 45);
+    c.stroke();
+
+    // Ribbon typography
+    c.save();
+    c.fillStyle = '#5E2414';
+    const fontSize = ribbonText.length > 9 ? 46 : 52;
+    c.font = `700 ${fontSize}px "Songti SC", "STSong", "PingFang SC", serif`;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.shadowColor = 'rgba(255, 250, 230, 0.7)';
+    c.shadowBlur = 2;
+    c.shadowOffsetY = 1.5;
+    c.fillText(ribbonText, cx, ry + rh / 2 + 2);
+    c.restore();
+
+    // Tiny crest diamond above ribbon center
+    c.save();
+    c.fillStyle = '#B82924';
+    c.strokeStyle = '#FFF0BE';
+    c.lineWidth = 5;
+    c.translate(cx, ry - 6);
+    c.rotate(Math.PI / 4);
+    roundRectPath(c, -20, -20, 40, 40, 6);
+    c.fill();
+    c.stroke();
+    c.restore();
+
+    c.fillStyle = '#FFF0BE';
+    drawFourPointStar(c, cx, ry - 6, 12, 3.5, 0);
+  }
+
+  function drawFrameSeal(c, tag) {
+    // Editorial ultra-clean double hairline border
+    c.strokeStyle = 'rgba(250, 242, 226, 0.88)';
+    c.lineWidth = 8;
+    roundRectPath(c, 34, 34, SIZE - 68, SIZE - 68, 46);
+    c.stroke();
+
+    c.strokeStyle = 'rgba(184, 41, 36, 0.65)';
+    c.lineWidth = 2.5;
+    roundRectPath(c, 50, 50, SIZE - 100, SIZE - 100, 36);
+    c.stroke();
+
+    // Subtle inscribed circular hairline hint (very delicate, gallery aesthetic)
+    c.strokeStyle = 'rgba(255, 248, 232, 0.25)';
+    c.lineWidth = 2;
+    c.beginPath();
+    c.arc(SIZE / 2, SIZE / 2, 500, 0, Math.PI * 2);
+    c.stroke();
+
+    // Subtle top-right year mark (avoids left lantern, safe inside circular crop)
+    c.save();
+    c.fillStyle = 'rgba(28, 22, 20, 0.50)';
+    roundRectPath(c, 704, 128, 152, 48, 24);
+    c.fill();
+    c.strokeStyle = 'rgba(255, 238, 205, 0.72)';
+    c.lineWidth = 2;
+    c.stroke();
+    c.fillStyle = '#FFF5E1';
+    c.font = '700 25px -apple-system, "PingFang SC", sans-serif';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText('2027 · 新年', 780, 153);
+    c.restore();
+
+    // Authentic carved traditional vermilion square Chinese seal stamp (inside WeChat circle safe zone!)
+    const sealSize = 192;
+    const sx = 720;
+    const sy = 716;
+
+    c.save();
+    c.translate(sx + sealSize / 2, sy + sealSize / 2);
+    c.rotate(-0.045);
+
+    // Subtle organic shadow
+    c.shadowColor = 'rgba(72, 12, 10, 0.42)';
+    c.shadowBlur = 18;
+    c.shadowOffsetY = 6;
+
+    // Vermilion seal body
+    const sealGrad = c.createLinearGradient(-sealSize / 2, -sealSize / 2, sealSize / 2, sealSize / 2);
+    sealGrad.addColorStop(0, '#C9322B');
+    sealGrad.addColorStop(0.55, '#B3241E');
+    sealGrad.addColorStop(1, '#941A15');
+    c.fillStyle = sealGrad;
+    roundRectPath(c, -sealSize / 2, -sealSize / 2, sealSize, sealSize, 22);
+    c.fill();
+    c.restore();
+
+    // Carved inner border & typography
+    c.save();
+    c.translate(sx + sealSize / 2, sy + sealSize / 2);
+    c.rotate(-0.045);
+
+    // White carved inner frame
+    c.strokeStyle = 'rgba(255, 245, 230, 0.92)';
+    c.lineWidth = 6;
+    roundRectPath(c, -sealSize / 2 + 15, -sealSize / 2 + 15, sealSize - 30, sealSize - 30, 13);
+    c.stroke();
+
+    // Delicate weathered notch marks for authentic stone-carved look
+    c.fillStyle = '#B3241E';
+    c.fillRect(-sealSize / 2 + 12, -38, 10, 6);
+    c.fillRect(sealSize / 2 - 22, 26, 10, 5);
+    c.fillRect(-20, -sealSize / 2 + 12, 6, 10);
+    c.fillRect(36, sealSize / 2 - 22, 7, 10);
+
+    // Arrange characters authentically inside the seal (1-4 chars)
+    const chars = Array.from(tag);
+    c.fillStyle = '#FFF7EA';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+
+    if (chars.length === 1) {
+      c.font = '700 108px "Songti SC", "STSong", serif';
+      c.fillText(chars[0], 0, 6);
+    } else if (chars.length === 2) {
+      // Classic stacked 2-char seal layout
+      c.font = '700 72px "Songti SC", "STSong", serif';
+      c.fillText(chars[0], 0, -34);
+      c.fillText(chars[1], 0, 42);
+    } else if (chars.length === 3) {
+      // Right column 2 chars, left 1 large char
+      c.font = '700 62px "Songti SC", "STSong", serif';
+      c.fillText(chars[0], 38, -32);
+      c.fillText(chars[1], 38, 38);
+      c.font = '700 72px "Songti SC", "STSong", serif';
+      c.fillText(chars[2], -36, 4);
+    } else {
+      // 2x2 grid (traditional right-to-left if CJK, left-to-right if numbers/Latin)
+      const isNum = isNumericTag(tag);
+      c.font = isNum
+        ? '800 66px -apple-system, "PingFang SC", sans-serif'
+        : '700 66px "Songti SC", "STSong", serif';
+      if (isNum) {
+        c.fillText(chars[0], -36, -34);
+        c.fillText(chars[1], 36, -34);
+        c.fillText(chars[2], -36, 38);
+        c.fillText(chars[3], 36, 38);
+      } else {
+        // Traditional Chinese seal reading order: top-right, bottom-right, top-left, bottom-left
+        c.fillText(chars[0], 37, -34);
+        c.fillText(chars[1], 37, 38);
+        c.fillText(chars[2], -37, -34);
+        c.fillText(chars[3], -37, 38);
+      }
+    }
+
+    // Tiny subtle gold seal dust specks
+    c.fillStyle = 'rgba(255, 240, 210, 0.22)';
+    c.beginPath(); c.arc(-72, -62, 2.2, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(68, 70, 2.6, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(74, -54, 1.8, 0, Math.PI * 2); c.fill();
+
+    c.restore();
+  }
+
+  function drawVectorBurst(c, x, y, radius, rays, colorCore, colorOuter, rot) {
+    c.save();
+    c.translate(x, y);
+    if (rot) c.rotate(rot);
+    // Soft ambient bloom behind burst
+    const bloom = c.createRadialGradient(0, 0, 2, 0, 0, radius * 1.15);
+    bloom.addColorStop(0, colorOuter.replace('1)', '0.32)'));
+    bloom.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = bloom;
+    c.beginPath();
+    c.arc(0, 0, radius * 1.15, 0, Math.PI * 2);
+    c.fill();
+
+    for (let i = 0; i < rays; i++) {
+      const a = (i / rays) * Math.PI * 2;
+      const len = i % 2 === 0 ? radius : radius * 0.68;
+      const inner = radius * 0.16;
+      const x1 = Math.cos(a) * inner;
+      const y1 = Math.sin(a) * inner;
+      const x2 = Math.cos(a) * len;
+      const y2 = Math.sin(a) * len;
+
+      const grad = c.createLinearGradient(x1, y1, x2, y2);
+      grad.addColorStop(0, 'rgba(255,255,255,0)');
+      grad.addColorStop(0.55, colorOuter);
+      grad.addColorStop(1, colorCore);
+
+      c.strokeStyle = grad;
+      c.lineWidth = i % 2 === 0 ? 5.5 : 3.6;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(x1, y1);
+      c.lineTo(x2, y2);
+      c.stroke();
+
+      // Glowing spark tip
+      c.fillStyle = colorCore;
+      c.beginPath();
+      c.arc(x2, y2, i % 2 === 0 ? 4.4 : 2.8, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    // Center flash dot
+    c.fillStyle = '#FFFFFF';
+    c.beginPath();
+    c.arc(0, 0, radius * 0.085, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+  }
+
+  function drawFrameFirework(c, tag) {
+    // Festive midnight corner vignettes so neon starbursts pop crisply
+    const vig = c.createRadialGradient(540, 540, 340, 540, 540, 740);
+    vig.addColorStop(0, 'rgba(12, 12, 28, 0)');
+    vig.addColorStop(0.7, 'rgba(16, 14, 36, 0.34)');
+    vig.addColorStop(1, 'rgba(12, 10, 28, 0.72)');
+    c.fillStyle = vig;
+    c.fillRect(0, 0, SIZE, SIZE);
+
+    // Subtle crisp metallic violet-gold ring
+    const ringGrad = c.createLinearGradient(0, 0, SIZE, SIZE);
+    ringGrad.addColorStop(0, '#FBE29D');
+    ringGrad.addColorStop(0.35, '#FF6F91');
+    ringGrad.addColorStop(0.7, '#7BE0FF');
+    ringGrad.addColorStop(1, '#FBE29D');
+    c.strokeStyle = ringGrad;
+    c.lineWidth = 30;
+    c.beginPath();
+    c.arc(SIZE / 2, SIZE / 2, 525, 0, Math.PI * 2);
+    c.stroke();
+
+    // Multi-color vector firework bursts tucked cleanly near upper corners
+    drawVectorBurst(c, 228, 220, 120, 16, '#FFF4C8', 'rgba(255, 198, 92, 1)', 0.12);
+    drawVectorBurst(c, 855, 250, 106, 14, '#FFE3EC', 'rgba(255, 96, 140, 1)', 0.3);
+    drawVectorBurst(c, 185, 760, 72, 12, '#E0FAFF', 'rgba(110, 218, 255, 1)', 0.08);
+    drawVectorBurst(c, 892, 680, 70, 12, '#FFF2C6', 'rgba(255, 190, 90, 1)', 0.25);
+
+    // Tiny crisp floating sparks
+    c.fillStyle = '#FFEFA8';
+    drawFourPointStar(c, 378, 134, 14, 3.8, 0);
+    c.fillStyle = '#FF94B2';
+    drawFourPointStar(c, 710, 140, 11, 3, 0.2);
+    c.fillStyle = '#99ECFF';
+    drawFourPointStar(c, 780, 815, 12, 3.2, 0.1);
+
+    // Metallic dark-glass bottom pill badge (centered, inside circular safe zone)
+    const badgeLabel = tag === '2027' ? '2027' : tag;
+    const isLong = badgeLabel !== '2027';
+    const bw = isLong ? 450 : 340;
+    const bh = 98;
+    const bx = (SIZE - bw) / 2;
+    const by = 862;
+
+    c.save();
+    c.shadowColor = 'rgba(0, 0, 0, 0.55)';
+    c.shadowBlur = 24;
+    c.shadowOffsetY = 8;
+
+    const glass = c.createLinearGradient(bx, by, bx, by + bh);
+    glass.addColorStop(0, 'rgba(34, 24, 52, 0.92)');
+    glass.addColorStop(1, 'rgba(16, 12, 28, 0.96)');
+    c.fillStyle = glass;
+    roundRectPath(c, bx, by, bw, bh, 49);
+    c.fill();
+    c.restore();
+
+    const bevel = c.createLinearGradient(bx, by, bx + bw, by + bh);
+    bevel.addColorStop(0, '#FFF1BE');
+    bevel.addColorStop(0.5, '#FF7EA5');
+    bevel.addColorStop(1, '#7CE2FF');
+    c.strokeStyle = bevel;
+    c.lineWidth = 5;
+    roundRectPath(c, bx, by, bw, bh, 49);
+    c.stroke();
+
+    // Metallic text
+    const txtGrad = c.createLinearGradient(bx, by + 18, bx, by + bh - 18);
+    txtGrad.addColorStop(0, '#FFF9E2');
+    txtGrad.addColorStop(0.5, '#F5CB72');
+    txtGrad.addColorStop(1, '#E29E3E');
+    c.fillStyle = txtGrad;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+
+    if (isLong) {
+      c.font = '800 44px -apple-system, "PingFang SC", sans-serif';
+      c.fillText(`2027 · ${badgeLabel}`, SIZE / 2, by + bh / 2 + 2);
+    } else {
+      c.font = '800 54px -apple-system, "PingFang SC", sans-serif';
+      c.fillText('2027', SIZE / 2, by + bh / 2 + 2);
+      // Flanking subtle sparks
+      c.fillStyle = '#FFE799';
+      drawFourPointStar(c, bx + 54, by + bh / 2, 13, 3.8, 0);
+      drawFourPointStar(c, bx + bw - 54, by + bh / 2, 13, 3.8, 0);
+    }
+  }
+
+  function drawAuspiciousCloud(c, x, y, scale, flipX, fillColor, strokeColor) {
+    c.save();
+    c.translate(x, y);
+    c.scale(flipX ? -scale : scale, scale);
+
+    c.beginPath();
+    c.moveTo(-140, 42);
+    c.bezierCurveTo(-150, -18, -88, -48, -44, -18);
+    c.bezierCurveTo(-36, -68, 36, -78, 62, -26);
+    c.bezierCurveTo(106, -42, 148, -6, 132, 34);
+    c.bezierCurveTo(118, 64, 52, 68, -16, 62);
+    c.bezierCurveTo(-82, 58, -134, 72, -140, 42);
+    c.closePath();
+
+    c.fillStyle = fillColor;
+    c.fill();
+    if (strokeColor) {
+      c.strokeStyle = strokeColor;
+      c.lineWidth = 4;
+      c.stroke();
+    }
+
+    // Classic spiral curl lines inside cloud
+    c.strokeStyle = 'rgba(255, 240, 198, 0.85)';
+    c.lineWidth = 5;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.arc(-48, 12, 22, Math.PI * 0.2, Math.PI * 1.65);
+    c.stroke();
+
+    c.beginPath();
+    c.arc(28, 2, 28, Math.PI * 0.85, Math.PI * 2.25);
+    c.stroke();
+
+    c.beginPath();
+    c.arc(92, 18, 15, Math.PI * 0.25, Math.PI * 1.65);
+    c.stroke();
+
+    c.restore();
+  }
+
+  function drawFrameKoi(c, tag) {
+    const badgeText = tag === '2027' ? '上岸' : tag;
+
+    // Warm vermilion outer rim border
+    const ring = c.createLinearGradient(0, 0, SIZE, SIZE);
+    ring.addColorStop(0, '#E24A34');
+    ring.addColorStop(0.5, '#C1261E');
+    ring.addColorStop(1, '#F0B44A');
+    c.strokeStyle = ring;
+    c.lineWidth = 32;
+    c.beginPath();
+    c.arc(SIZE / 2, SIZE / 2, 524, 0, Math.PI * 2);
+    c.stroke();
+
+    // Inner gold hairline ring
+    c.strokeStyle = '#FCE19B';
+    c.lineWidth = 4;
+    c.beginPath();
+    c.arc(SIZE / 2, SIZE / 2, 496, 0, Math.PI * 2);
+    c.stroke();
+
+    // Delicate gilded wave arcs peeking at bottom left & bottom right
+    c.save();
+    c.beginPath();
+    c.arc(SIZE / 2, SIZE / 2, 502, 0, Math.PI * 2);
+    c.clip();
+
+    // Subtle warm bottom wash for contrast
+    const wash = c.createLinearGradient(0, 720, 0, SIZE);
+    wash.addColorStop(0, 'rgba(184, 41, 36, 0)');
+    wash.addColorStop(1, 'rgba(160, 28, 22, 0.56)');
+    c.fillStyle = wash;
+    c.fillRect(0, 720, SIZE, 360);
+
+    // Gilded koi-scale wave pattern along bottom edge
+    c.strokeStyle = 'rgba(252, 224, 152, 0.55)';
+    c.lineWidth = 4;
+    for (let row = 0; row < 2; row++) {
+      const wy = 985 + row * 38;
+      const offset = row % 2 === 0 ? 0 : 42;
+      for (let wx = -40 + offset; wx <= SIZE + 80; wx += 84) {
+        c.beginPath();
+        c.arc(wx, wy, 44, Math.PI, 0, false);
+        c.stroke();
+      }
+    }
+
+    // Symmetrical auspicious red-and-gold clouds framing lower sides
+    const cloudGradL = c.createLinearGradient(120, 760, 320, 920);
+    cloudGradL.addColorStop(0, '#DF4A32');
+    cloudGradL.addColorStop(1, '#B8261E');
+    drawAuspiciousCloud(c, 210, 865, 1.05, false, cloudGradL, '#F9DB90');
+    drawAuspiciousCloud(c, 870, 865, 1.05, true, cloudGradL, '#F9DB90');
+
+    // Tiny upper corner golden cloud accent
+    drawAuspiciousCloud(c, 815, 175, 0.58, true, 'rgba(232, 168, 66, 0.88)', '#FFF1C7');
+    c.restore();
+
+    // Central luminous vermilion-gold medallion badge
+    const mx = SIZE / 2;
+    const my = 895;
+    const mw = badgeText.length > 2 ? 330 : 280;
+    const mh = 104;
+
+    c.save();
+    c.shadowColor = 'rgba(84, 14, 10, 0.45)';
+    c.shadowBlur = 22;
+    c.shadowOffsetY = 6;
+    const medGrad = c.createLinearGradient(mx, my - mh / 2, mx, my + mh / 2);
+    medGrad.addColorStop(0, '#D4362C');
+    medGrad.addColorStop(1, '#9E1D18');
+    c.fillStyle = medGrad;
+    roundRectPath(c, mx - mw / 2, my - mh / 2, mw, mh, 52);
+    c.fill();
+    c.restore();
+
+    c.strokeStyle = '#FDE49E';
+    c.lineWidth = 6;
+    roundRectPath(c, mx - mw / 2, my - mh / 2, mw, mh, 52);
+    c.stroke();
+
+    c.strokeStyle = 'rgba(255, 244, 212, 0.45)';
+    c.lineWidth = 2;
+    roundRectPath(c, mx - mw / 2 + 10, my - mh / 2 + 10, mw - 20, mh - 20, 42);
+    c.stroke();
+
+    // Badge text
+    c.fillStyle = '#FFF5D4';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.font = `700 ${badgeText.length > 3 ? 40 : 48}px "Songti SC", "STSong", serif`;
+    c.fillText(badgeText, mx, my + 2);
+
+    // Small tiny top year label on the medallion border
+    c.save();
+    c.fillStyle = '#FBE29D';
+    roundRectPath(c, mx - 54, my - mh / 2 - 18, 108, 32, 16);
+    c.fill();
+    c.fillStyle = '#8F1D19';
+    c.font = '800 20px -apple-system, "PingFang SC", sans-serif';
+    c.fillText('2027', mx, my - mh / 2 - 1);
+    c.restore();
+  }
+
+  function drawFrameMinimal(c, tag) {
+    // Ultra-clean Apple-like restraint: hairline subtle border only
+    c.strokeStyle = 'rgba(255, 250, 240, 0.55)';
+    c.lineWidth = 4;
+    c.beginPath();
+    c.arc(SIZE / 2, SIZE / 2, 518, 0, Math.PI * 2);
+    c.stroke();
+
+    c.strokeStyle = 'rgba(28, 25, 23, 0.14)';
+    c.lineWidth = 2;
+    roundRectPath(c, 18, 18, SIZE - 36, SIZE - 36, 48);
+    c.stroke();
+
+    // Sleek frosted dark/gold pill badge strictly inside WeChat circular safe zone
+    const chars = Array.from(tag);
+    const pw = chars.length <= 2 ? 216 : (chars.length === 3 ? 250 : 284);
+    const ph = 92;
+    // Positioned in bottom-right safe quadrant (right edge ~ 888, bottom ~ 848 => well inside circle r=540!)
+    const px = 612 + (276 - pw);
+    const py = 748;
+
+    c.save();
+    c.shadowColor = 'rgba(10, 8, 6, 0.36)';
+    c.shadowBlur = 24;
+    c.shadowOffsetY = 8;
+
+    const pillGrad = c.createLinearGradient(px, py, px, py + ph);
+    pillGrad.addColorStop(0, 'rgba(30, 28, 27, 0.88)');
+    pillGrad.addColorStop(1, 'rgba(16, 14, 13, 0.94)');
+    c.fillStyle = pillGrad;
+    roundRectPath(c, px, py, pw, ph, ph / 2);
+    c.fill();
+    c.restore();
+
+    // Hairline champagne gold rim
+    const rimGrad = c.createLinearGradient(px, py, px + pw, py + ph);
+    rimGrad.addColorStop(0, 'rgba(255, 236, 186, 0.95)');
+    rimGrad.addColorStop(0.5, 'rgba(208, 162, 78, 0.72)');
+    rimGrad.addColorStop(1, 'rgba(255, 236, 186, 0.85)');
+    c.strokeStyle = rimGrad;
+    c.lineWidth = 3.5;
+    roundRectPath(c, px, py, pw, ph, ph / 2);
+    c.stroke();
+
+    // Crisp gold 4-point star vector icon
+    c.fillStyle = '#F7DA8C';
+    drawFourPointStar(c, px + 46, py + ph / 2, 16, 4.8, 0);
+
+    // Tabular clean text
+    c.fillStyle = '#FFF7E5';
+    c.textAlign = 'left';
+    c.textBaseline = 'middle';
+    const fsize = isNumericTag(tag) ? 46 : 42;
+    c.font = `700 ${fsize}px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif`;
+    c.fillText(tag, px + 76, py + ph / 2 + 2);
+  }
+
+  function drawFrameHalo(c, tag) {
+    const cx = SIZE / 2;
+    const cy = SIZE / 2;
+    const arcLabel = tag === '2027' ? 'HELLO 2027 · NEW YEAR' : `HELLO 2027 · ${tag}`;
+
+    // Soft dark lower rim arc backdrop so curved text reads effortlessly
+    const botGrad = c.createRadialGradient(cx, cy, 415, cx, cy, 540);
+    botGrad.addColorStop(0, 'rgba(18, 14, 24, 0)');
+    botGrad.addColorStop(0.76, 'rgba(18, 14, 24, 0.36)');
+    botGrad.addColorStop(1, 'rgba(18, 14, 24, 0.56)');
+    c.fillStyle = botGrad;
+    c.fillRect(0, 0, SIZE, SIZE);
+
+    // Luminous sunset-vermilion -> champagne-gold -> rose-violet gradient ring
+    const haloGrad = c.createLinearGradient(80, 100, 1000, 980);
+    haloGrad.addColorStop(0, '#FF5E62');
+    haloGrad.addColorStop(0.32, '#FFCA72');
+    haloGrad.addColorStop(0.64, '#FFF2CC');
+    haloGrad.addColorStop(0.84, '#F58FA8');
+    haloGrad.addColorStop(1, '#D93B34');
+
+    c.save();
+    c.shadowColor = 'rgba(255, 186, 120, 0.5)';
+    c.shadowBlur = 22;
+    c.strokeStyle = haloGrad;
+    c.lineWidth = 32;
+    c.beginPath();
+    c.arc(cx, cy, 524, 0, Math.PI * 2);
+    c.stroke();
+    c.restore();
+
+    // Inner delicate white-gold halo ring
+    c.strokeStyle = 'rgba(255, 250, 238, 0.72)';
+    c.lineWidth = 3;
+    c.beginPath();
+    c.arc(cx, cy, 496, 0, Math.PI * 2);
+    c.stroke();
+
+    // Thick frosted translucent curved pill ribbon band along bottom arc
+    c.save();
+    c.strokeStyle = 'rgba(22, 16, 26, 0.72)';
+    c.lineWidth = 58;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.arc(cx, cy, 452, Math.PI * 0.25, Math.PI * 0.75);
+    c.stroke();
+    c.restore();
+
+    // Curved arc text along bottom inner rim
+    c.save();
+    c.fillStyle = '#FFF4D8';
+    c.font = '700 32px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+    const charStep = arcLabel.length > 18 ? 0.068 : 0.082;
+    drawArcText(c, arcLabel, cx, cy, 452, Math.PI / 2, charStep, false);
+    c.restore();
+
+    // Luminous top micro sparkle dots
+    c.fillStyle = '#FFF4D4';
+    drawFourPointStar(c, cx, 66, 16, 4.5, 0);
+    c.beginPath(); c.arc(cx - 42, 71, 4.5, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(cx + 42, 71, 4.5, 0, Math.PI * 2); c.fill();
+  }
+
+  function applyFrame(c, frameId, tag) {
+    switch (frameId) {
+      case 'gold': drawFrameGold(c, tag); break;
+      case 'seal': drawFrameSeal(c, tag); break;
+      case 'firework': drawFrameFirework(c, tag); break;
+      case 'koi': drawFrameKoi(c, tag); break;
+      case 'minimal': drawFrameMinimal(c, tag); break;
+      case 'halo': drawFrameHalo(c, tag); break;
+    }
+  }
+
+  /* ---------------- Avatar Rendering Pipeline ---------------- */
+  function drawBasePhoto(targetCtx, w, h, zoom, panX, panY) {
+    targetCtx.clearRect(0, 0, w, h);
+    targetCtx.fillStyle = '#EFE7DC';
+    targetCtx.fillRect(0, 0, w, h);
+
+    const src = (!state.usingSample && state.userImg) ? state.userImg : state.sampleCanvas;
+    if (!src) return;
+
+    const sw = src.naturalWidth || src.width;
+    const sh = src.naturalHeight || src.height;
+    // Cover fit base scale
+    const baseScale = Math.max(w / sw, h / sh);
+    const drawW = sw * baseScale * zoom;
+    const drawH = sh * baseScale * zoom;
+
+    // Clamp pan so image always covers the entire 1080×1080 square cleanly
+    const maxPanX = Math.max(0, (drawW - w) / 2);
+    const maxPanY = Math.max(0, (drawH - h) / 2);
+    const clampedX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+    const clampedY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+
+    if (w === SIZE) {
+      state.panX = clampedX;
+      state.panY = clampedY;
+    }
+
+    const dx = (w - drawW) / 2 + clampedX;
+    const dy = (h - drawH) / 2 + clampedY;
+    targetCtx.drawImage(src, dx, dy, drawW, drawH);
+  }
+
+  function renderMainAvatar() {
+    drawBasePhoto(ctx, SIZE, SIZE, state.zoom, state.panX, state.panY);
+    applyFrame(ctx, state.frame, getSafeTag());
+  }
+
+  function renderThumbnails() {
+    const off = document.createElement('canvas');
+    off.width = SIZE;
+    off.height = SIZE;
+    const octx = off.getContext('2d');
+    const tag = getSafeTag();
+
+    for (const f of FRAMES) {
+      const tc = thumbCanvases[f.id];
+      if (!tc) continue;
+      drawBasePhoto(octx, SIZE, SIZE, state.zoom, state.panX, state.panY);
+      applyFrame(octx, f.id, tag);
+      const tctx = tc.getContext('2d');
+      tctx.clearRect(0, 0, tc.width, tc.height);
+      tctx.drawImage(off, 0, 0, tc.width, tc.height);
+    }
+  }
+
+  let rafPending = false;
+  function scheduleRender(withThumbs) {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(() => {
+      rafPending = false;
+      renderMainAvatar();
+      if (withThumbs) renderThumbnails();
+    });
+  }
+
+  /* ---------------- Build UI Controls (Tab 1) ---------------- */
+  function buildFrameGrid() {
+    frameGrid.innerHTML = '';
+    for (const f of FRAMES) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'frame-item' + (f.id === state.frame ? ' active' : '');
+      btn.dataset.frame = f.id;
+
+      const tc = document.createElement('canvas');
+      tc.className = 'frame-thumb';
+      tc.width = 240;
+      tc.height = 240;
+      thumbCanvases[f.id] = tc;
+
+      const lbl = document.createElement('span');
+      lbl.className = 'frame-name';
+      lbl.textContent = f.name;
+
+      btn.appendChild(tc);
+      btn.appendChild(lbl);
+      btn.addEventListener('click', () => {
+        state.frame = f.id;
+        updateFrameSelectionUI();
+        renderMainAvatar();
+      });
+      frameGrid.appendChild(btn);
+    }
+  }
+
+  function updateFrameSelectionUI() {
+    frameGrid.querySelectorAll('.frame-item').forEach((el) => {
+      el.classList.toggle('active', el.dataset.frame === state.frame);
+    });
+  }
+
+  function buildTagChips() {
+    tagChips.innerHTML = '';
+    for (const t of TAG_PRESETS) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip' + (t === state.tag ? ' active' : '');
+      btn.textContent = t;
+      btn.addEventListener('click', () => {
+        state.tag = t;
+        tagInput.value = t;
+        updateTagChipsUI();
+        scheduleRender(true);
+      });
+      tagChips.appendChild(btn);
+    }
+  }
+
+  function updateTagChipsUI() {
+    tagChips.querySelectorAll('.chip').forEach((el) => {
+      el.classList.toggle('active', el.textContent === state.tag);
+    });
+  }
+
+  tagInput.addEventListener('input', () => {
+    const val = Array.from(tagInput.value.trim()).slice(0, 4).join('');
+    state.tag = val || '2027';
+    updateTagChipsUI();
+    scheduleRender(true);
+  });
+
+  zoomRange.addEventListener('input', () => {
+    state.zoom = parseFloat(zoomRange.value);
+    zoomVal.textContent = `${state.zoom.toFixed(2)}×`;
+    scheduleRender(false);
+  });
+
+  zoomRange.addEventListener('change', () => {
+    renderThumbnails();
+  });
+
+  // Preview shape toggle
+  const shapeCircleBtn = document.getElementById('shapeCircle');
+  const shapeSquareBtn = document.getElementById('shapeSquare');
+  shapeCircleBtn.addEventListener('click', () => {
+    state.circlePreview = true;
+    canvasStage.classList.add('is-circle');
+    shapeCircleBtn.classList.add('active');
+    shapeSquareBtn.classList.remove('active');
+  });
+  shapeSquareBtn.addEventListener('click', () => {
+    state.circlePreview = false;
+    canvasStage.classList.remove('is-circle');
+    shapeSquareBtn.classList.add('active');
+    shapeCircleBtn.classList.remove('active');
+  });
+
+  // Drag to reposition & pinch zoom
+  const activePointers = new Map();
+  let lastPinchDist = null;
+  let lastDragPos = null;
+
+  function stageToCanvasRatio() {
+    const rect = canvasStage.getBoundingClientRect();
+    return rect.width > 0 ? SIZE / rect.width : 1;
+  }
+
+  canvasStage.addEventListener('pointerdown', (e) => {
+    canvasStage.setPointerCapture(e.pointerId);
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePointers.size === 1) {
+      lastDragPos = { x: e.clientX, y: e.clientY };
+      lastPinchDist = null;
+    } else if (activePointers.size === 2) {
+      const pts = Array.from(activePointers.values());
+      lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    }
+  });
+
+  canvasStage.addEventListener('pointermove', (e) => {
+    if (!activePointers.has(e.pointerId)) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (activePointers.size === 1 && lastDragPos) {
+      const ratio = stageToCanvasRatio();
+      const dx = (e.clientX - lastDragPos.x) * ratio;
+      const dy = (e.clientY - lastDragPos.y) * ratio;
+      lastDragPos = { x: e.clientX, y: e.clientY };
+      state.panX += dx;
+      state.panY += dy;
+      scheduleRender(false);
+    } else if (activePointers.size === 2 && lastPinchDist) {
+      const pts = Array.from(activePointers.values());
+      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      if (lastPinchDist > 0) {
+        const nextZoom = Math.max(1, Math.min(2.2, state.zoom * (dist / lastPinchDist)));
+        state.zoom = nextZoom;
+        zoomRange.value = nextZoom.toFixed(2);
+        zoomVal.textContent = `${nextZoom.toFixed(2)}×`;
+        scheduleRender(false);
+      }
+      lastPinchDist = dist;
+    }
+  });
+
+  function endPointer(e) {
+    activePointers.delete(e.pointerId);
+    if (activePointers.size === 1) {
+      const remaining = Array.from(activePointers.values())[0];
+      lastDragPos = { x: remaining.x, y: remaining.y };
+      lastPinchDist = null;
+    } else if (activePointers.size === 0) {
+      lastDragPos = null;
+      lastPinchDist = null;
+      renderThumbnails();
+    }
+  }
+  canvasStage.addEventListener('pointerup', endPointer);
+  canvasStage.addEventListener('pointercancel', endPointer);
+
+  // Local image upload (zero upload!)
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        state.userImg = img;
+        state.usingSample = false;
+        state.zoom = 1;
+        state.panX = 0;
+        state.panY = 0;
+        zoomRange.value = '1';
+        zoomVal.textContent = '1.00×';
+        btnUseSample.style.display = 'inline-flex';
+        scheduleRender(true);
+        showToast('照片已本地载入，可拖动调整位置');
+      };
+      img.onerror = () => showToast('图片读取失败，请换一张试试');
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+    fileInput.value = '';
+  });
+
+  btnUseSample.addEventListener('click', () => {
+    state.usingSample = true;
+    state.zoom = 1;
+    state.panX = 0;
+    state.panY = 0;
+    zoomRange.value = '1';
+    zoomVal.textContent = '1.00×';
+    btnUseSample.style.display = 'none';
+    scheduleRender(true);
+    showToast('已切回示例头像');
+  });
+
+  document.getElementById('btnResetView').addEventListener('click', () => {
+    state.zoom = 1;
+    state.panX = 0;
+    state.panY = 0;
+    zoomRange.value = '1';
+    zoomVal.textContent = '1.00×';
+    scheduleRender(true);
+    showToast('构图已复位');
+  });
+
+  document.getElementById('btnRandomFrame').addEventListener('click', () => {
+    const others = FRAMES.filter((f) => f.id !== state.frame);
+    const pick = others[Math.floor(Math.random() * others.length)];
+    state.frame = pick.id;
+    updateFrameSelectionUI();
+    renderMainAvatar();
+    showToast(`已切换：${pick.name}`);
+  });
+
+  // Export 1080×1080 PNG Modal
+  document.getElementById('btnExportAvatar').addEventListener('click', () => {
+    renderMainAvatar();
+    const dataUrl = avatarCanvas.toDataURL('image/png');
+    document.getElementById('exportAvatarImg').src = dataUrl;
+    const dl = document.getElementById('downloadAvatarLink');
+    dl.href = dataUrl;
+    dl.download = `2027-avatar-${state.frame}.png`;
+    openModal('exportModal');
+  });
+
+  /* ---------------- Tab Switching ---------------- */
+  const tabBtnAvatar = document.getElementById('tabBtnAvatar');
+  const tabBtnBlessing = document.getElementById('tabBtnBlessing');
+  const panelAvatar = document.getElementById('panelAvatar');
+  const panelBlessing = document.getElementById('panelBlessing');
+
+  function switchTab(which) {
+    const isAvatar = which === 'avatar';
+    tabBtnAvatar.classList.toggle('active', isAvatar);
+    tabBtnAvatar.setAttribute('aria-selected', String(isAvatar));
+    tabBtnBlessing.classList.toggle('active', !isAvatar);
+    tabBtnBlessing.setAttribute('aria-selected', String(!isAvatar));
+    panelAvatar.classList.toggle('active', isAvatar);
+    panelBlessing.classList.toggle('active', !isAvatar);
+  }
+  tabBtnAvatar.addEventListener('click', () => switchTab('avatar'));
+  tabBtnBlessing.addEventListener('click', () => switchTab('blessing'));
+
+  /* ---------------- Tab 2: Curated Blessings ---------------- */
+  const recipGrid = document.getElementById('recipGrid');
+  const tonePills = document.getElementById('tonePills');
+  const blessingList = document.getElementById('blessingList');
+  const blessingCount = document.getElementById('blessingCount');
+  const inputRecipientName = document.getElementById('inputRecipientName');
+  const inputSenderName = document.getElementById('inputSenderName');
+
+  function formatBlessing(body) {
+    const rName = state.recipientName.trim();
+    const sName = state.senderName.trim();
+    let out = body;
+    if (rName) {
+      out = `${rName}，${out}`;
+    }
+    if (sName) {
+      out = `${out}\n\n—— ${sName}`;
+    }
+    return out;
+  }
+
+  function buildRecipGrid() {
+    recipGrid.innerHTML = '';
+    for (const r of RECIPIENTS) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'recip-btn' + (r === state.recipient ? ' active' : '');
+      btn.textContent = r;
+      btn.addEventListener('click', () => {
+        state.recipient = r;
+        recipGrid.querySelectorAll('.recip-btn').forEach((el) => {
+          el.classList.toggle('active', el.textContent === r);
+        });
+        renderBlessings();
+      });
+      recipGrid.appendChild(btn);
+    }
+  }
+
+  tonePills.querySelectorAll('.tone-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.tone = btn.dataset.tone;
+      tonePills.querySelectorAll('.tone-btn').forEach((el) => {
+        el.classList.toggle('active', el.dataset.tone === state.tone);
+      });
+      renderBlessings();
+    });
+  });
+
+  inputRecipientName.addEventListener('input', () => {
+    state.recipientName = inputRecipientName.value;
+    renderBlessings();
+  });
+
+  inputSenderName.addEventListener('input', () => {
+    state.senderName = inputSenderName.value;
+    renderBlessings();
+  });
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('已复制，去微信粘贴发送');
+      }).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    ta.style.top = '-999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('已复制，去微信粘贴发送');
+    } catch (_) {
+      showToast('长按文本即可复制');
+    }
+    document.body.removeChild(ta);
+  }
+
+  function renderBlessings() {
+    const filtered = BLESSINGS.filter((item) => {
+      if (item.r !== state.recipient) return false;
+      if (state.tone !== '全部' && item.tone !== state.tone) return false;
+      return true;
+    });
+
+    blessingCount.textContent = `共 ${filtered.length} 条精选`;
+    blessingList.innerHTML = '';
+
+    filtered.forEach((item, idx) => {
+      const fullText = formatBlessing(item.body);
+      const card = document.createElement('article');
+      card.className = 'b-card' + (idx === 0 ? ' is-featured' : '');
+
+      const meta = document.createElement('div');
+      meta.className = 'b-meta';
+
+      const pillR = document.createElement('span');
+      pillR.className = 'b-pill';
+      pillR.textContent = item.r;
+
+      const pillT = document.createElement('span');
+      pillT.className = 'b-pill tone';
+      pillT.textContent = item.tone;
+
+      const tagSpan = document.createElement('span');
+      tagSpan.className = 'b-tag';
+      tagSpan.textContent = item.tag;
+
+      meta.appendChild(pillR);
+      meta.appendChild(pillT);
+      meta.appendChild(tagSpan);
+
+      const textEl = document.createElement('p');
+      textEl.className = 'b-text';
+      textEl.textContent = fullText;
+
+      const actions = document.createElement('div');
+      actions.className = 'b-actions';
+
+      const btnCopy = document.createElement('button');
+      btnCopy.type = 'button';
+      btnCopy.className = 'btn btn-primary btn-sm';
+      btnCopy.textContent = '📋 一键复制发送微信';
+      btnCopy.addEventListener('click', () => copyText(fullText));
+
+      const btnCard = document.createElement('button');
+      btnCard.type = 'button';
+      btnCard.className = 'btn btn-gold btn-sm';
+      btnCard.textContent = '🖼️ 生成专属祝福贺卡 PNG';
+      btnCard.addEventListener('click', () => {
+        state.activeBlessingText = item.body;
+        state.activeBlessingRecip = item.r;
+        state.activeBlessingTone = item.tone;
+        renderCardExport();
+        openModal('cardModal');
+      });
+
+      actions.appendChild(btnCopy);
+      actions.appendChild(btnCard);
+
+      card.appendChild(meta);
+      card.appendChild(textEl);
+      card.appendChild(actions);
+      blessingList.appendChild(card);
+    });
+  }
+
+  /* ---------------- 1080×1440 Stationery Blessing Card Renderer ---------------- */
+  const NO_START_PUNCT = new Set(['，', '。', '！', '？', '；', '：', '、', '”', '’', '）', '】', '》', '～', ',', '.', '!', '?']);
+
+  function wrapChineseLines(c, text, maxWidth) {
+    const paragraphs = text.split('\n');
+    const lines = [];
+    for (const para of paragraphs) {
+      if (!para) {
+        lines.push('');
+        continue;
+      }
+      let current = '';
+      for (const ch of Array.from(para)) {
+        const test = current + ch;
+        if (current && c.measureText(test).width > maxWidth && !NO_START_PUNCT.has(ch)) {
+          lines.push(current);
+          current = ch;
+        } else {
+          current = test;
+        }
+      }
+      if (current) lines.push(current);
+    }
+    return lines;
+  }
+
+  function renderStationeryCard(theme) {
+    const off = document.createElement('canvas');
+    off.width = CARD_W;
+    off.height = CARD_H;
+    const g = off.getContext('2d');
+
+    const palettes = {
+      vermilion: {
+        bgTop: '#B82B24',
+        bgBot: '#8D1B16',
+        paper: '#FDF7EC',
+        ink: '#2B1F1B',
+        muted: '#7B695D',
+        accent: '#B82924',
+        gold: '#D7A548',
+        borderOuter: 'rgba(247, 214, 138, 0.72)',
+        borderInner: 'rgba(184, 41, 36, 0.25)',
+        sealBg: '#B82924',
+        sealFg: '#FFF8EA'
+      },
+      cream: {
+        bgTop: '#F8F2E7',
+        bgBot: '#EFE4D2',
+        paper: '#FFFCF6',
+        ink: '#1F1B18',
+        muted: '#7A7065',
+        accent: '#B82924',
+        gold: '#C4923E',
+        borderOuter: 'rgba(184, 41, 36, 0.28)',
+        borderInner: 'rgba(196, 146, 62, 0.34)',
+        sealBg: '#B82924',
+        sealFg: '#FFF9EF'
+      },
+      night: {
+        bgTop: '#1D1418',
+        bgBot: '#120C10',
+        paper: '#23181C',
+        ink: '#FFF3D9',
+        muted: '#C2A890',
+        accent: '#F5CE75',
+        gold: '#E3B354',
+        borderOuter: 'rgba(235, 190, 96, 0.55)',
+        borderInner: 'rgba(235, 190, 96, 0.22)',
+        sealBg: '#B82924',
+        sealFg: '#FFF6E5'
+      }
+    };
+    const p = palettes[theme] || palettes.vermilion;
+
+    // 1. Background
+    const bgGrad = g.createLinearGradient(0, 0, 0, CARD_H);
+    bgGrad.addColorStop(0, p.bgTop);
+    bgGrad.addColorStop(1, p.bgBot);
+    g.fillStyle = bgGrad;
+    g.fillRect(0, 0, CARD_W, CARD_H);
+
+    // Subtle paper fiber grain lines
+    g.save();
+    g.strokeStyle = theme === 'night' ? 'rgba(255, 224, 150, 0.03)' : 'rgba(120, 82, 48, 0.035)';
+    g.lineWidth = 2;
+    for (let y = 24; y < CARD_H; y += 36) {
+      g.beginPath();
+      g.moveTo(0, y);
+      g.lineTo(CARD_W, y + 8);
+      g.stroke();
+    }
+    g.restore();
+
+    // Inner stationery sheet
+    const padX = theme === 'vermilion' ? 76 : 64;
+    const padY = theme === 'vermilion' ? 88 : 74;
+    g.save();
+    if (theme === 'vermilion') {
+      g.shadowColor = 'rgba(42, 8, 6, 0.32)';
+      g.shadowBlur = 34;
+      g.shadowOffsetY = 10;
+    }
+    g.fillStyle = p.paper;
+    roundRectPath(g, padX, padY, CARD_W - padX * 2, CARD_H - padY * 2, 18);
+    g.fill();
+    g.restore();
+
+    // Double editorial hairline rules
+    g.strokeStyle = p.borderOuter;
+    g.lineWidth = 3;
+    roundRectPath(g, padX + 22, padY + 22, CARD_W - (padX + 22) * 2, CARD_H - (padY + 22) * 2, 10);
+    g.stroke();
+
+    g.strokeStyle = p.borderInner;
+    g.lineWidth = 1.5;
+    roundRectPath(g, padX + 34, padY + 34, CARD_W - (padX + 34) * 2, CARD_H - (padY + 34) * 2, 6);
+    g.stroke();
+
+    // Night theme subtle gold firework burst at upper right corner
+    if (theme === 'night') {
+      drawVectorBurst(g, CARD_W - 210, 250, 95, 14, '#FFF2C8', 'rgba(235, 182, 78, 1)', 0.2);
+      drawFourPointStar(g, 210, 230, 14, 3.8, 0);
+    }
+
+    // 2. Top Editorial Header
+    g.fillStyle = p.accent;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = '800 30px -apple-system, "PingFang SC", sans-serif';
+    g.fillText('2027 · 元旦快乐', CARD_W / 2, padY + 132);
+
+    // Delicate gold divider with center diamond
+    g.strokeStyle = p.gold;
+    g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(CARD_W / 2 - 190, padY + 178);
+    g.lineTo(CARD_W / 2 - 22, padY + 178);
+    g.moveTo(CARD_W / 2 + 22, padY + 178);
+    g.lineTo(CARD_W / 2 + 190, padY + 178);
+    g.stroke();
+    g.fillStyle = p.gold;
+    drawFourPointStar(g, CARD_W / 2, padY + 178, 10, 3.5, 0);
+
+    // Small festive tag above salutation
+    g.fillStyle = p.muted;
+    g.font = '600 24px -apple-system, "PingFang SC", sans-serif';
+    g.fillText(`致 · ${state.recipientName.trim() || state.activeBlessingRecip || '挚友'}`, CARD_W / 2, padY + 236);
+
+    // 3. Body Blessing Text (smart CJK wrapping, generous line height)
+    const bodyX = padX + 94;
+    const bodyMaxW = CARD_W - bodyX * 2;
+    const bodyText = state.activeBlessingText || '愿你 2027 平安顺遂，所愿皆得，元旦快乐。';
+
+    const fontSize = bodyText.length > 78 ? 44 : 50;
+    const lineHeight = fontSize * 1.72;
+    g.font = `500 ${fontSize}px "Songti SC", "STSong", "PingFang SC", serif`;
+    const lines = wrapChineseLines(g, bodyText, bodyMaxW);
+
+    const blockHeight = lines.length * lineHeight;
+    const centerZoneTop = padY + 290;
+    const centerZoneBot = CARD_H - padY - 260;
+    let curY = centerZoneTop + Math.max(20, (centerZoneBot - centerZoneTop - blockHeight) / 2);
+
+    g.fillStyle = p.ink;
+    g.textAlign = 'left';
+    g.textBaseline = 'top';
+    for (const line of lines) {
+      g.fillText(line, bodyX, curY);
+      curY += lineHeight;
+    }
+
+    // 4. Bottom Signature + Carved Vermilion Year Seal
+    const footY = CARD_H - padY - 165;
+    g.strokeStyle = p.borderInner;
+    g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(bodyX, footY - 40);
+    g.lineTo(CARD_W - bodyX, footY - 40);
+    g.stroke();
+
+    const sName = state.senderName.trim();
+    g.fillStyle = p.ink;
+    g.textAlign = 'left';
+    g.textBaseline = 'middle';
+    g.font = '600 32px "Songti SC", "STSong", serif';
+    g.fillText(sName ? `${sName} 敬贺` : '谨此祝安', bodyX, footY + 14);
+
+    g.fillStyle = p.muted;
+    g.font = '500 22px -apple-system, "PingFang SC", sans-serif';
+    g.fillText('2027 · 新年贺卡', bodyX, footY + 58);
+
+    // Mini carved 2x2 seal stamp at bottom-right
+    const ms = 96;
+    const msx = CARD_W - bodyX - ms;
+    const msy = footY - 14;
+    g.save();
+    g.translate(msx + ms / 2, msy + ms / 2);
+    g.rotate(-0.04);
+    g.fillStyle = p.sealBg;
+    roundRectPath(g, -ms / 2, -ms / 2, ms, ms, 12);
+    g.fill();
+    g.strokeStyle = p.sealFg;
+    g.lineWidth = 3;
+    roundRectPath(g, -ms / 2 + 8, -ms / 2 + 8, ms - 16, ms - 16, 7);
+    g.stroke();
+    g.fillStyle = p.sealFg;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = '700 29px "Songti SC", "STSong", serif';
+    g.fillText('新', 17, -16);
+    g.fillText('年', 17, 17);
+    g.fillText('快', -17, -16);
+    g.fillText('乐', -17, 17);
+    g.restore();
+
+    return off;
+  }
+
+  function renderCardExport() {
+    const cardCanvas = renderStationeryCard(state.cardTheme);
+    const dataUrl = cardCanvas.toDataURL('image/png');
+    document.getElementById('exportCardImg').src = dataUrl;
+    const dl = document.getElementById('downloadCardLink');
+    dl.href = dataUrl;
+    dl.download = `2027-blessing-${state.cardTheme}.png`;
+  }
+
+  document.getElementById('cardThemeRow').querySelectorAll('.theme-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.cardTheme = btn.dataset.theme;
+      document.getElementById('cardThemeRow').querySelectorAll('.theme-pill').forEach((el) => {
+        el.classList.toggle('active', el.dataset.theme === state.cardTheme);
+      });
+      renderCardExport();
+    });
+  });
+
+  document.getElementById('btnCopyFromCard').addEventListener('click', () => {
+    copyText(formatBlessing(state.activeBlessingText));
+  });
+
+  /* ---------------- Modals ---------------- */
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  document.querySelectorAll('[data-close]').forEach((btn) => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.close));
+  });
+  document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) backdrop.classList.remove('open');
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+    }
+  });
+
+  document.getElementById('btnOpenTip').addEventListener('click', () => openModal('tipModal'));
+
+  /* ---------------- Boot ---------------- */
+  state.sampleCanvas = buildSampleAvatar();
+  buildFrameGrid();
+  buildTagChips();
+  buildRecipGrid();
+  renderMainAvatar();
+  renderThumbnails();
+  renderBlessings();
+})();
+</script>
+</body>
+</html>
